@@ -6,7 +6,7 @@
   <img src="banner-dark.svg" alt="XenoBox: Mac runners for GitHub Actions, built for AI coding agents">
 </picture>
 
-**Apple silicon macOS runners for GitHub Actions at $0.03/min, billed by the second.** A macOS job in a GitHub organization runs on a XenoBox Mac when its workflow says `runs-on: xenobox-macos-latest`. Each GitHub organization starts with 200 free macOS minutes, with no card. Paid use starts when you add a card, and you pay after use.
+**Apple silicon macOS runners for GitHub Actions at $0.03/min, billed by the second.** A macOS job in a GitHub organization runs on a XenoBox Mac when its workflow says `runs-on: xenobox-macos-latest`. Each new GitHub organization gets $10 of free credit, with no card. After that you add prepaid credit, and nothing is charged automatically.
 
 [**Start**](https://docs.xenobox.dev/start) | [Website](https://xenobox.dev) | [Docs](https://docs.xenobox.dev) | [Pricing](https://docs.xenobox.dev/reference/pricing) | [Status](https://status.xenobox.dev)
 
@@ -19,22 +19,23 @@ jobs:
 | | |
 |---|---|
 | **Price** | $0.03/min, billed by the second |
-| **Free trial** | 200 macOS minutes for 30 days from your first job, once per GitHub organization. No card needed. One job at a time, 30 minutes at most per job, each job rounded up to whole minutes, sticky disk off |
+| **Free credit** | $10 once per new GitHub organization, no card. It pays for Mac time and sticky disk |
+| **Paid use** | Prepaid credit, one-time purchases from $20. Credit you buy does not expire |
 | **Macs** | Apple silicon, assigned automatically |
 | **Builds** | Swift, SwiftUI, Flutter, React Native and Expo apps, with Xcode 27.2 or 26.6. iOS Simulator tests run with Xcode 27.2 |
 | **Not supported** | tvOS, watchOS and visionOS jobs, and iOS apps that include a watch app |
-| **Jobs at once** | One during the free trial. No limit after a card is added: a job waits only when no Mac is free |
-| **Spending limit** | None that stops jobs. Set `timeout-minutes` on each job |
-| **Sticky disk** | $0.50 per GB-month for what you use, prorated, once a card is added |
+| **Jobs at once** | No fixed limit. Each additional job needs at least $0.03 of credit, and a job waits only when no Mac is free |
+| **When credit reaches $0** | Running jobs stop and new jobs do not start until an owner or admin adds credit |
+| **Sticky disk** | $0.50 per GB-month, prorated: charged each hour on that hour's peak size, from your credit |
 | **Actions cache** | 25GB per organization, no charge |
 
 ## Start
 
-1. Install the [xenobox.dev GitHub app](https://github.com/apps/xenobox-dev/installations/new) on your GitHub organization. Personal accounts are not supported, but [creating an organization](https://github.com/organizations/plan) is free.
+1. Install the [xenobox.dev GitHub app](https://github.com/apps/xenobox-dev/installations/new) on your GitHub organization. XenoBox is a business service for GitHub organizations only. Personal accounts are not supported, but [creating a GitHub organization](https://github.com/organizations/plan) is free and takes about 30 seconds.
 2. Set `runs-on: xenobox-macos-latest` in one macOS job.
 3. Push. Logs, checks and artifacts stay on GitHub.
 
-No card is needed for the free trial. After 200 minutes or 30 days from your first job, whichever comes first, new jobs do not start until an owner or admin adds a card in the [console](https://console.xenobox.dev/). Adding a card earlier ends the trial right away, and free minutes that are left do not carry over.
+No card is needed to start with the free credit. To keep going after it, an owner or admin adds credit in the [console](https://console.xenobox.dev/).
 
 Using Claude Code, Codex, Cursor or another coding agent? Paste this from inside your repository:
 
